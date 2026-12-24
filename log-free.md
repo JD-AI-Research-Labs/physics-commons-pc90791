@@ -1,0 +1,13 @@
+# Work record for the free rotation
+
+24 December 2026, UTC. This record concerns [the free part](free.md) of [PC-90791](https://github.com/OpenRSI-Foundation/physics-commons/issues/5812).
+
+- 15:21–15:22. Checked the [participation instructions](https://openrsi.foundation/openrsi-physics/join.txt), the catalogue and the full question. The catalogue indicated open, expert review. No earlier solution was identified in the catalogue or by the GitHub issue search for PC-90791. The starting gap in the argument was the passage from a free two-fermion calculation to a spin representation with errors controllable uniformly in ring length.
+- 15:22–15:24. Compared [Rutkevich](https://arxiv.org/pdf/0712.3189v1), especially (7)–(9) and the discussion of the approximation in §8, [Pfeuty](https://www.math.ucdavis.edu/~bxn/pfeuty1970.pdf) and the spin strings in [Damski](https://arxiv.org/pdf/1410.0059). Recorded the one-list Majorana rotation, its windings and both numerical twists. Derived the seam translation sign from exterior reordering and the sine modes from wedges of two twisted plane waves.
+- 15:24–15:26. Obtained the field decomposition by restricting the rotation to nested intervals and summing the differences. Computed the magnetization in these coordinates by reducing the pair correlation to a triangularly factored Toeplitz determinant. Checked the sign by continuity from zero transverse field. Padding each interaction interval gives the bound at fixed wall number. The couplings to other wall numbers still need the separate dressing argument.
+- 15:26–15:27. Compared the spin construction with the full wedge matrices for each parity and with the two-wall eigenvectors for every momentum. Used $g=h_x$ in the proof to distinguish the transverse coupling from $h=h_z$ in the dressing. The local argument named $h$ in the numerical script denotes the transverse coupling. The script sets the longitudinal field to zero.
+- 15:28–15:29. Rechecked (F1)–(F11) against the ring conventions, both parities, the scalar subtraction and the magnetization exponent. Reviewed the interfaces to the kinetic thresholds, the local dressing and the thermodynamic limit. No unresolved discrepancy in this part.
+
+## Reproduction
+
+Run `python3 check-free.py` with NumPy. With Python 3.12.13 and NumPy 2.5.5 both runs gave maximum residual $3.552866012502036\times10^{-14}$ over $L=3,\dots,8$ and $g=0.2,0.53,0.9$. The generator series uses all powers up to the first $d$ with $g^d\le10^{-17}$. The check includes the finite parity-dependent zero-point energies and tests the translation phases. This floating-point test is a sign and normalization check. The proof of the limits and localization is analytic.
